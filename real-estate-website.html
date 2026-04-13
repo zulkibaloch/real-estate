@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeEstate — Premium Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-light: #162336;
+  --navy-mid: #1e2f42;
+  --gold: #c9a84c;
+  --gold-light: #e4c97a;
+  --gold-pale: #f5e9c8;
+  --cream: #f8f4ec;
+  --white: #ffffff;
+  --slate: #4a5568;
+  --slate-light: #718096;
+  --border: rgba(201,168,76,0.2);
+  --border-light: rgba(255,255,255,0.08);
+  --shadow: 0 20px 60px rgba(0,0,0,0.3);
+  --radius: 2px;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── UTILITY ── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+.gold { color: var(--gold); }
+.hidden { display: none !important; }
+.page { min-height: 100vh; }
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 80px;
+  background: rgba(13,27,42,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+nav.scrolled { height: 65px; background: rgba(13,27,42,0.99); }
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--white); text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.5rem; border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; transition: var(--transition); text-decoration: none;
+  border: none; outline: none;
+}
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(201,168,76,0.3); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.05); color: var(--white);
+  border: 1px solid var(--border-light);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--white); transition: var(--transition);
+}
+
+/* Mobile Nav Overlay */
+.mobile-nav {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: var(--navy); flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; color: var(--white); text-decoration: none;
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); }
+.close-mobile {
+  position: absolute; top: 24px; right: 5%;
+  background: none; border: none; cursor: pointer;
+  color: var(--white); font-size: 1.5rem;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a2e45 50%, #0d1b2a 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 800px 600px at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  padding: 0 5%; max-width: 800px;
+  animation: fadeUp 1s ease forwards;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 1rem; border: 1px solid var(--border);
+  border-radius: 100px; margin-bottom: 2rem;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); background: rgba(201,168,76,0.05);
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: pulse 2s infinite;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.05; font-weight: 300;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+
+.hero p {
+  font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8;
+  max-width: 520px; margin-bottom: 3rem; font-weight: 300;
+}
+
+.hero-search {
+  display: flex; flex-wrap: wrap; gap: 0;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; max-width: 660px;
+  backdrop-filter: blur(10px);
+}
+.hero-search input, .hero-search select {
+  flex: 1; min-width: 160px;
+  background: transparent; border: none; outline: none;
+  padding: 1.1rem 1.2rem; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  border-right: 1px solid var(--border);
+}
+.hero-search input::placeholder { color: rgba(255,255,255,0.35); }
+.hero-search select option { background: var(--navy); color: var(--white); }
+.hero-search .btn { border-radius: 0; padding: 1rem 1.8rem; }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--gold); line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: rgba(255,255,255,0.45); margin-top: 4px;
+}
+
+/* Floating property cards */
+.hero-card {
+  position: absolute; right: 5%; top: 50%;
+  transform: translateY(-50%);
+  background: rgba(22,35,54,0.92); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1.2rem 1.5rem; min-width: 240px;
+  backdrop-filter: blur(20px);
+  animation: float 6s ease-in-out infinite;
+  display: none;
+}
+.hero-card-tag {
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.hero-card-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; color: var(--white);
+}
+.hero-card-loc { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════
+   SECTION STYLES
+═══════════════════════════════════════════════ */
+.section { padding: 7rem 5%; }
+.section-alt { background: var(--navy-light); }
+
+.section-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 1rem;
+}
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300; line-height: 1.15; color: var(--white);
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+/* ═══════════════════════════════════════════════
+   FILTER BAR
+═══════════════════════════════════════════════ */
+.filter-bar {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 3rem; align-items: center;
+}
+.filter-pill {
+  padding: 0.5rem 1.2rem; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  color: rgba(255,255,255,0.5); font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-pill:hover, .filter-pill.active {
+  background: var(--gold); border-color: var(--gold); color: var(--navy);
+}
+.filter-select {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: rgba(255,255,255,0.6); padding: 0.5rem 1rem;
+  border-radius: 2px; font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+  outline: none; cursor: pointer; margin-left: auto;
+}
+.filter-select option { background: var(--navy); }
+
+/* ═══════════════════════════════════════════════
+   PROPERTIES GRID
+═══════════════════════════════════════════════ */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.property-card {
+  background: var(--navy-light); border: 1px solid var(--border-light);
+  border-radius: 4px; overflow: hidden; cursor: pointer;
+  transition: var(--transition); position: relative;
+}
+.property-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.property-img {
+  position: relative; height: 220px; overflow: hidden;
+}
+.property-img-bg {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.property-card:hover .property-img-bg { transform: scale(1.05); }
+
+.property-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  padding: 0.3rem 0.7rem; border-radius: 100px;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-sale { background: var(--gold); color: var(--navy); }
+.badge-rent { background: #3b82f6; color: white; }
+.badge-new { background: #10b981; color: white; }
+.badge-sold { background: var(--slate); color: white; }
+
+.property-like {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(13,27,42,0.8); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+}
+.property-like:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+.property-like.liked { background: rgba(239,68,68,0.15); border-color: #ef4444; }
+
+.property-body { padding: 1.4rem; }
+.property-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600; color: var(--gold); margin-bottom: 0.4rem;
+}
+.property-price span { font-size: 0.85rem; font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.4); }
+.property-name {
+  font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.3rem;
+}
+.property-loc {
+  font-size: 0.78rem; color: rgba(255,255,255,0.4);
+  display: flex; align-items: center; gap: 0.3rem; margin-bottom: 1rem;
+}
+.property-features {
+  display: flex; gap: 1.2rem; border-top: 1px solid var(--border-light);
+  padding-top: 1rem;
+}
+.prop-feat {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.78rem; color: rgba(255,255,255,0.45);
+}
+
+/* Gradient placeholder images */
+.img-grad-1 { background: linear-gradient(135deg, #1e3a5f, #2d5a8e, #1a2e45); }
+.img-grad-2 { background: linear-gradient(135deg, #2d4a1e, #3d6b28, #1e3a14); }
+.img-grad-3 { background: linear-gradient(135deg, #4a1e2d, #7a2d42, #3a1422); }
+.img-grad-4 { background: linear-gradient(135deg, #2d2d1e, #5a5a28, #1e1e14); }
+.img-grad-5 { background: linear-gradient(135deg, #1e2d4a, #2851a0, #141e3a); }
+.img-grad-6 { background: linear-gradient(135deg, #3a1e4a, #6b2d80, #2a1438); }
+
+.prop-img-icon {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; opacity: 0.2;
+}
+
+/* ═══════════════════════════════════════════════
+   PROPERTY DETAIL MODAL
+═══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.85);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+.modal {
+  background: var(--navy-light); border: 1px solid var(--border);
+  border-radius: 6px; width: 100%; max-width: 960px;
+  max-height: 90vh; overflow-y: auto;
+  animation: slideUp 0.4s ease;
+}
+.modal-close {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: flex-end;
+  padding: 1rem 1rem 0;
+  background: var(--navy-light);
+}
+.modal-close-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border-light);
+  color: var(--white); cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.modal-close-btn:hover { background: rgba(255,255,255,0.1); }
+
+.modal-gallery {
+  position: relative; height: 380px; overflow: hidden;
+}
+.modal-gallery-main {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+.gallery-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(13,27,42,0.7); border: 1px solid var(--border);
+  color: var(--white); width: 40px; height: 40px;
+  border-radius: 50%; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); backdrop-filter: blur(10px);
+}
+.gallery-nav:hover { background: var(--gold); color: var(--navy); }
+.gallery-prev { left: 1rem; }
+.gallery-next { right: 1rem; }
+.gallery-counter {
+  position: absolute; bottom: 1rem; right: 1rem;
+  background: rgba(13,27,42,0.7); padding: 0.3rem 0.7rem;
+  border-radius: 100px; font-size: 0.75rem; color: rgba(255,255,255,0.7);
+}
+.gallery-thumbnails {
+  display: flex; gap: 0.5rem; padding: 0.75rem 1.5rem;
+  overflow-x: auto; background: rgba(0,0,0,0.2);
+}
+.gallery-thumb {
+  width: 70px; height: 50px; border-radius: 3px;
+  cursor: pointer; border: 2px solid transparent;
+  transition: var(--transition); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; opacity: 0.6;
+}
+.gallery-thumb.active { border-color: var(--gold); opacity: 1; }
+
+.modal-tabs {
+  display: flex; gap: 0; border-bottom: 1px solid var(--border-light);
+  padding: 0 1.5rem;
+}
+.modal-tab {
+  padding: 1rem 1.5rem; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  color: rgba(255,255,255,0.45); transition: var(--transition);
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.modal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.modal-content { padding: 2rem 1.5rem; }
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.modal-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 600; color: var(--gold);
+}
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--white); margin-top: 0.3rem;
+}
+.modal-location { font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-top: 0.3rem; }
+
+.modal-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding: 1.5rem; background: rgba(0,0,0,0.2);
+  border-radius: 4px; margin-bottom: 2rem;
+}
+.modal-stat { text-align: center; }
+.modal-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; color: var(--gold);
+}
+.modal-stat-key { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); }
+
+.modal-desc {
+  font-size: 0.9rem; line-height: 1.9;
+  color: rgba(255,255,255,0.6); margin-bottom: 2rem;
+}
+
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem; margin-bottom: 2rem;
+}
+.feature-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 1rem; background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.12); border-radius: 3px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.65);
+}
+.feature-item span:first-child { font-size: 1rem; }
+
+/* Virtual Tour */
+.virtual-tour {
+  background: rgba(0,0,0,0.3); border-radius: 4px;
+  border: 1px solid var(--border);
+  height: 300px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  position: relative; overflow: hidden;
+}
+.tour-compass {
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 2px solid var(--gold); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 2rem; animation: rotate 8s linear infinite;
+  background: rgba(201,168,76,0.05);
+}
+.tour-rooms {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  justify-content: center; padding: 1rem 1.5rem;
+}
+.tour-room {
+  padding: 0.4rem 1rem; border-radius: 100px;
+  border: 1px solid var(--border); font-size: 0.78rem;
+  cursor: pointer; transition: var(--transition);
+  background: none; color: rgba(255,255,255,0.5);
+  font-family: 'DM Sans', sans-serif;
+}
+.tour-room.active, .tour-room:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+/* Contact Form */
+.contact-form { display: grid; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); }
+.form-group input, .form-group textarea, .form-group select {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border-light);
+  border-radius: 2px; padding: 0.8rem 1rem;
+  color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  outline: none; transition: var(--transition); resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--gold); background: rgba(201,168,76,0.03);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+/* ═══════════════════════════════════════════════
+   STATS SECTION
+═══════════════════════════════════════════════ */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--border-light);
+}
+.stat-card {
+  background: var(--navy-light);
+  padding: 3rem 2rem; text-align: center;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300; color: var(--gold); line-height: 1;
+}
+.stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-top: 0.8rem; }
+
+/* ═══════════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════════ */
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.testimonial-card {
+  padding: 2rem; background: var(--navy-light);
+  border: 1px solid var(--border-light); border-radius: 4px;
+}
+.testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+.testimonial-text {
+  font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.6);
+  font-style: italic; margin-bottom: 1.5rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; background: var(--navy-mid);
+}
+.testimonial-name { font-size: 0.88rem; font-weight: 500; color: var(--white); }
+.testimonial-role { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: var(--navy); border-top: 1px solid var(--border-light);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand p {
+  font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.4);
+  max-width: 280px; margin-top: 1rem;
+}
+.footer-col h4 {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col a {
+  color: rgba(255,255,255,0.4); text-decoration: none;
+  font-size: 0.85rem; transition: var(--transition);
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.5rem; display: flex;
+  justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: rgba(255,255,255,0.25); flex-wrap: wrap; gap: 1rem;
+}
+
+/* ═══════════════════════════════════════════════
+   CHATBOT
+═══════════════════════════════════════════════ */
+.chat-fab {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 1500;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--gold); color: var(--navy);
+  border: none; cursor: pointer; font-size: 1.4rem;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.chat-fab:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(201,168,76,0.5); }
+.chat-fab .badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #ef4444; color: white; font-size: 0.65rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+.chat-window {
+  position: fixed; bottom: 6.5rem; right: 2rem; z-index: 1500;
+  width: 380px; max-width: calc(100vw - 2rem);
+  background: var(--navy-light); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  height: 520px;
+  animation: slideUp 0.3s ease;
+}
+.chat-header {
+  padding: 1rem 1.2rem; background: var(--navy-mid);
+  border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.chat-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--navy);
+}
+.chat-header-info { flex: 1; }
+.chat-header-name { font-size: 0.9rem; font-weight: 500; color: var(--white); }
+.chat-header-status { font-size: 0.72rem; color: #10b981; display: flex; align-items: center; gap: 0.3rem; }
+.chat-header-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+.chat-close-btn {
+  background: none; border: none; color: rgba(255,255,255,0.4);
+  cursor: pointer; font-size: 1rem; padding: 4px;
+  transition: var(--transition);
+}
+.chat-close-btn:hover { color: var(--white); }
+
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.chat-msg {
+  display: flex; gap: 0.6rem; animation: fadeUp 0.3s ease;
+}
+.chat-msg.user { flex-direction: row-reverse; }
+
+.chat-bubble {
+  max-width: 80%; padding: 0.7rem 1rem;
+  border-radius: 12px; font-size: 0.85rem; line-height: 1.5;
+}
+.chat-msg.bot .chat-bubble {
+  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85);
+  border-bottom-left-radius: 3px;
+}
+.chat-msg.user .chat-bubble {
+  background: var(--gold); color: var(--navy);
+  border-bottom-right-radius: 3px; font-weight: 500;
+}
+
+.chat-quick-replies {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.2rem 0.8rem;
+}
+.quick-reply {
+  padding: 0.35rem 0.8rem; border-radius: 100px;
+  border: 1px solid var(--border); font-size: 0.75rem;
+  cursor: pointer; transition: var(--transition); color: rgba(255,255,255,0.6);
+  background: none; font-family: 'DM Sans', sans-serif;
+}
+.quick-reply:hover { border-color: var(--gold); color: var(--gold); }
+
+.chat-input-row {
+  display: flex; gap: 0.5rem; padding: 0.8rem 1rem;
+  border-top: 1px solid var(--border-light);
+  background: var(--navy-mid);
+}
+.chat-input {
+  flex: 1; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-light); border-radius: 20px;
+  padding: 0.6rem 1rem; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; outline: none;
+  transition: var(--transition);
+}
+.chat-input:focus { border-color: var(--gold); }
+.chat-input::placeholder { color: rgba(255,255,255,0.25); }
+.chat-send {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--gold); color: var(--navy); border: none;
+  cursor: pointer; font-size: 0.9rem; display: flex;
+  align-items: center; justify-content: center; transition: var(--transition);
+}
+.chat-send:hover { background: var(--gold-light); }
+.chat-typing {
+  display: flex; align-items: center; gap: 4px; padding: 0.5rem 0;
+}
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: typing 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════ */
+#admin-panel {
+  min-height: 100vh; background: #0a1520;
+  display: flex; flex-direction: column;
+}
+
+.admin-topbar {
+  height: 60px; background: var(--navy-mid);
+  border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center;
+  justify-content: space-between; padding: 0 2rem;
+  position: sticky; top: 0; z-index: 100;
+}
+.admin-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--white);
+}
+.admin-logo span { color: var(--gold); }
+.admin-topbar-right { display: flex; align-items: center; gap: 1rem; }
+.admin-user { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+.admin-layout { display: flex; flex: 1; }
+
+.admin-sidebar {
+  width: 240px; background: var(--navy-light);
+  border-right: 1px solid var(--border-light);
+  padding: 1.5rem 0; display: flex; flex-direction: column;
+  position: sticky; top: 60px; height: calc(100vh - 60px);
+  overflow-y: auto; flex-shrink: 0;
+}
+.sidebar-section {
+  margin-bottom: 0.5rem;
+}
+.sidebar-section-label {
+  font-size: 0.65rem; text-transform: uppercase;
+  letter-spacing: 0.15em; color: rgba(255,255,255,0.25);
+  padding: 0 1.5rem; margin-bottom: 0.3rem; margin-top: 1rem;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 1.5rem; font-size: 0.85rem;
+  color: rgba(255,255,255,0.45); cursor: pointer;
+  transition: var(--transition); border-left: 2px solid transparent;
+  border-right: none; border-top: none; border-bottom: none;
+  background: none; width: 100%; text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+.sidebar-item:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+.sidebar-item.active {
+  color: var(--gold); background: rgba(201,168,76,0.06);
+  border-left-color: var(--gold);
+}
+.sidebar-icon { font-size: 1rem; width: 18px; text-align: center; }
+
+.admin-main { flex: 1; padding: 2rem; overflow-y: auto; }
+.admin-page { display: none; }
+.admin-page.active { display: block; animation: fadeIn 0.3s ease; }
+
+.admin-page-header {
+  margin-bottom: 2rem;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.admin-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 400; color: var(--white);
+}
+.admin-page-sub { font-size: 0.82rem; color: rgba(255,255,255,0.35); margin-top: 0.2rem; }
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem; margin-bottom: 2rem;
+}
+.kpi-card {
+  background: var(--navy-light); border: 1px solid var(--border-light);
+  border-radius: 4px; padding: 1.4rem;
+}
+.kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin-bottom: 0.6rem; }
+.kpi-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--white);
+}
+.kpi-change { font-size: 0.75rem; margin-top: 0.4rem; }
+.kpi-up { color: #10b981; }
+.kpi-down { color: #ef4444; }
+
+/* Mini Chart */
+.chart-container {
+  background: var(--navy-light); border: 1px solid var(--border-light);
+  border-radius: 4px; padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chart-title { font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+.bar-chart {
+  display: flex; align-items: flex-end; gap: 0.6rem;
+  height: 140px;
+}
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.bar {
+  width: 100%; border-radius: 2px 2px 0 0;
+  background: linear-gradient(to top, rgba(201,168,76,0.6), rgba(201,168,76,0.2));
+  border: 1px solid rgba(201,168,76,0.3);
+  transition: height 0.8s ease;
+  min-height: 4px;
+}
+.bar:hover { background: linear-gradient(to top, var(--gold), rgba(201,168,76,0.5)); }
+.bar-label { font-size: 0.65rem; color: rgba(255,255,255,0.3); }
+
+/* Admin Table */
+.admin-table-wrap {
+  background: var(--navy-light); border: 1px solid var(--border-light);
+  border-radius: 4px; overflow: hidden;
+}
+.admin-table-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap; gap: 0.75rem;
+}
+.admin-search {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border-light);
+  border-radius: 2px; padding: 0.5rem 1rem;
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; outline: none; width: 220px;
+}
+.admin-search::placeholder { color: rgba(255,255,255,0.2); }
+.admin-search:focus { border-color: var(--gold); }
+
+table { width: 100%; border-collapse: collapse; }
+thead { background: rgba(0,0,0,0.2); }
+th {
+  padding: 0.85rem 1rem; text-align: left;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.3); font-weight: 500;
+  border-bottom: 1px solid var(--border-light);
+}
+td {
+  padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+tr:hover td { background: rgba(255,255,255,0.02); }
+tr:last-child td { border-bottom: none; }
+
+.status-badge {
+  padding: 0.25rem 0.65rem; border-radius: 100px;
+  font-size: 0.68rem; font-weight: 600;
+}
+.status-active { background: rgba(16,185,129,0.12); color: #10b981; }
+.status-pending { background: rgba(251,191,36,0.12); color: #fbbf24; }
+.status-sold { background: rgba(107,114,128,0.12); color: #9ca3af; }
+
+.action-btn {
+  padding: 0.25rem 0.6rem; border-radius: 2px;
+  font-size: 0.72rem; cursor: pointer; transition: var(--transition);
+  border: 1px solid; font-family: 'DM Sans', sans-serif;
+  background: none;
+}
+.btn-edit { border-color: rgba(201,168,76,0.3); color: var(--gold); }
+.btn-edit:hover { background: rgba(201,168,76,0.08); }
+.btn-delete { border-color: rgba(239,68,68,0.3); color: #ef4444; }
+.btn-delete:hover { background: rgba(239,68,68,0.08); }
+
+/* Add Property Modal */
+.admin-modal-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.8); display: flex;
+  align-items: center; justify-content: center;
+  padding: 1.5rem; backdrop-filter: blur(4px);
+}
+.admin-modal {
+  background: var(--navy-light); border: 1px solid var(--border);
+  border-radius: 6px; width: 100%; max-width: 640px;
+  max-height: 90vh; overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+.admin-modal-header {
+  padding: 1.5rem; border-bottom: 1px solid var(--border-light);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.admin-modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400; color: var(--white);
+}
+.admin-modal-body { padding: 1.5rem; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  background: var(--navy-mid); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.8rem 1.5rem;
+  font-size: 0.85rem; color: var(--white);
+  z-index: 9999; white-space: nowrap;
+  animation: toastIn 0.3s ease;
+}
+.toast.success { border-color: rgba(16,185,129,0.4); color: #10b981; }
+.toast.error { border-color: rgba(239,68,68,0.4); color: #ef4444; }
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(calc(-50% - 12px))} }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+@keyframes rotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes typing { 0%,80%,100%{transform:scale(0.8);opacity:0.5} 40%{transform:scale(1.1);opacity:1} }
+@keyframes toastIn { from{opacity:0;transform:translate(-50%,10px)} to{opacity:1;transform:translate(-50%,0)} }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-card { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-actions .btn { display: none; }
+  .hamburger { display: flex; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-search { flex-direction: column; }
+  .hero-search input, .hero-search select { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-stats { gap: 1.5rem; }
+  .section { padding: 5rem 5%; }
+  .properties-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal-stats { gap: 1rem; }
+  .admin-sidebar { width: 200px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { flex-wrap: wrap; gap: 1rem; }
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar {
+    width: 100%; height: auto; position: static;
+    flex-direction: row; overflow-x: auto; padding: 0;
+    flex-wrap: nowrap;
+  }
+  .sidebar-section-label { display: none; }
+  .sidebar-item { flex-direction: column; gap: 0.2rem; padding: 0.75rem 1rem; font-size: 0.7rem; white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+  .sidebar-item.active { border-bottom-color: var(--gold); border-left-color: transparent; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ PUBLIC WEBSITE ═══ -->
+<div id="public-site">
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Luxe<span>Estate</span></a>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-outline" onclick="switchToAdmin()">Admin Panel</button>
+    <a href="#contact" class="btn btn-primary">Book Viewing</a>
+  </div>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-mobile" onclick="toggleMobileNav()">✕</button>
+  <a href="#properties" onclick="toggleMobileNav()">Properties</a>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">Testimonials</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  <button class="btn btn-primary" onclick="switchToAdmin()">Admin Panel</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Dubai's Premier Real Estate</div>
+    <h1>Find Your <em>Dream</em><br>Property Today</h1>
+    <p>Curated luxury residences, penthouses, and villas in the most coveted locations. Exceptional service, unmatched expertise.</p>
+    <div class="hero-search">
+      <input type="text" id="searchInput" placeholder="Search by location, type, or keyword…">
+      <select id="typeFilter" onchange="filterProperties()">
+        <option value="">All Types</option>
+        <option value="apartment">Apartment</option>
+        <option value="villa">Villa</option>
+        <option value="penthouse">Penthouse</option>
+        <option value="townhouse">Townhouse</option>
+      </select>
+      <select id="priceFilter" onchange="filterProperties()">
+        <option value="">Any Price</option>
+        <option value="low">Under $1M</option>
+        <option value="mid">$1M–$3M</option>
+        <option value="high">$3M+</option>
+      </select>
+      <button class="btn btn-primary" onclick="filterProperties()">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">850+</div><div class="hero-stat-label">Properties Listed</div></div>
+      <div><div class="hero-stat-num">2.4K</div><div class="hero-stat-label">Happy Clients</div></div>
+      <div><div class="hero-stat-num">18yr</div><div class="hero-stat-label">Experience</div></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-tag">⭐ Featured</div>
+    <div class="hero-card-price">$4,250,000</div>
+    <div class="hero-card-loc">📍 Palm Jumeirah, Dubai</div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="section" id="properties">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Curated Selection</div>
+      <div class="section-title">Featured <em>Properties</em></div>
+    </div>
+    <a href="#" class="btn btn-outline">View All →</a>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-pill active" onclick="setFilter(this, 'all')">All</button>
+    <button class="filter-pill" onclick="setFilter(this, 'sale')">For Sale</button>
+    <button class="filter-pill" onclick="setFilter(this, 'rent')">For Rent</button>
+    <button class="filter-pill" onclick="setFilter(this, 'penthouse')">Penthouse</button>
+    <button class="filter-pill" onclick="setFilter(this, 'villa')">Villa</button>
+    <select class="filter-select" onchange="sortProperties(this.value)">
+      <option value="">Sort by</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="newest">Newest</option>
+    </select>
+  </div>
+  <div class="properties-grid" id="propertiesGrid"></div>
+</section>
+
+<!-- STATS -->
+<section style="padding: 0; background: var(--navy-light);" id="about">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">850<span style="color:var(--gold);font-family:'Cormorant Garamond',serif">+</span></div><div class="stat-label">Active Listings</div></div>
+    <div class="stat-card"><div class="stat-num">$2.1<span style="color:var(--gold);font-size:1.5rem">B</span></div><div class="stat-label">Total Sales Volume</div></div>
+    <div class="stat-card"><div class="stat-num">98<span style="color:var(--gold);font-family:'Cormorant Garamond',serif">%</span></div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat-card"><div class="stat-num">48</div><div class="stat-label">Expert Agents</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt" id="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Client Stories</div>
+      <div class="section-title">What Our <em>Clients Say</em></div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"LuxeEstate made our dream of owning a penthouse in Dubai a reality. Their team was professional, patient, and truly understood what we were looking for."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👤</div>
+        <div><div class="testimonial-name">Sarah Al-Mansouri</div><div class="testimonial-role">Penthouse Owner, Downtown Dubai</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The virtual tour feature saved us so much time. We viewed 12 properties from London before flying over to finalize our villa purchase. Outstanding service."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👤</div>
+        <div><div class="testimonial-name">James Whitmore</div><div class="testimonial-role">Villa Owner, Palm Jumeirah</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Their AI chatbot helped me schedule a viewing at midnight — no waiting until office hours. The entire experience was seamless from first inquiry to closing."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👤</div>
+        <div><div class="testimonial-name">Priya Kapoor</div><div class="testimonial-role">Apartment Owner, JBR</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <div class="section-title">Book a <em>Viewing</em></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;flex-wrap:wrap;" id="contactGrid">
+    <div>
+      <p style="color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:2rem;font-size:0.9rem;">Ready to find your dream property? Our expert team is here to guide you through every step. Schedule a private viewing or consultation today.</p>
+      <div style="display:flex;flex-direction:column;gap:1.2rem;">
+        <div style="display:flex;gap:1rem;align-items:center;">
+          <div style="width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">📞</div>
+          <div><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:2px;">Phone</div><div style="font-size:0.9rem;color:var(--white);">+971 4 XXX XXXX</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center;">
+          <div style="width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✉️</div>
+          <div><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:2px;">Email</div><div style="font-size:0.9rem;color:var(--white);">hello@luxeestate.ae</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center;">
+          <div style="width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">📍</div>
+          <div><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:2px;">Office</div><div style="font-size:0.9rem;color:var(--white);">DIFC, Dubai, UAE</div></div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitContactForm(event)">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+971 50 XXX XXXX"></div>
+      </div>
+      <div class="form-group">
+        <label>I'm interested in</label>
+        <select>
+          <option>Buying a property</option>
+          <option>Renting a property</option>
+          <option>Selling my property</option>
+          <option>Investment advice</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us about your requirements…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem;">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Luxe<span>Estate</span></div>
+      <p>Dubai's premier real estate agency, specializing in luxury properties, villas, and investment opportunities across the UAE.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <ul>
+        <li><a href="#">Apartments</a></li>
+        <li><a href="#">Villas</a></li>
+        <li><a href="#">Penthouses</a></li>
+        <li><a href="#">Townhouses</a></li>
+        <li><a href="#">Commercial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">RERA License</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LuxeEstate. All rights reserved. RERA Registered.</span>
+    <span>Made with ♥ in Dubai</span>
+  </div>
+</footer>
+
+</div><!-- end #public-site -->
+
+<!-- ═══ ADMIN PANEL ═══ -->
+<div id="admin-panel" class="hidden">
+  <div class="admin-topbar">
+    <div class="admin-logo">Luxe<span>Estate</span> <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:0.5rem;">Admin</span></div>
+    <div class="admin-topbar-right">
+      <div class="admin-user">👤 Admin User</div>
+      <button class="btn btn-outline" onclick="switchToPublic()">← View Site</button>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <nav class="admin-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <button class="sidebar-item active" onclick="showAdminPage('dashboard',this)"><span class="sidebar-icon">📊</span> Dashboard</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Content</div>
+        <button class="sidebar-item" onclick="showAdminPage('properties-admin',this)"><span class="sidebar-icon">🏠</span> Properties</button>
+        <button class="sidebar-item" onclick="showAdminPage('appointments',this)"><span class="sidebar-icon">📅</span> Appointments</button>
+        <button class="sidebar-item" onclick="showAdminPage('leads',this)"><span class="sidebar-icon">👥</span> Leads</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Management</div>
+        <button class="sidebar-item" onclick="showAdminPage('agents',this)"><span class="sidebar-icon">🤝</span> Agents</button>
+        <button class="sidebar-item" onclick="showAdminPage('analytics',this)"><span class="sidebar-icon">📈</span> Analytics</button>
+        <button class="sidebar-item" onclick="showAdminPage('settings',this)"><span class="sidebar-icon">⚙️</span> Settings</button>
+      </div>
+    </nav>
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Dashboard -->
+      <div id="dashboard" class="admin-page active">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Dashboard</div><div class="admin-page-sub">Welcome back, Admin. Here's what's happening.</div></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Properties</div><div class="kpi-val" id="kpiProps">0</div><div class="kpi-change kpi-up">↑ 12% this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Appointments</div><div class="kpi-val">24</div><div class="kpi-change kpi-up">↑ 8% this week</div></div>
+          <div class="kpi-card"><div class="kpi-label">Active Leads</div><div class="kpi-val">138</div><div class="kpi-change kpi-up">↑ 23% this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Revenue (MTD)</div><div class="kpi-val">$1.2M</div><div class="kpi-change kpi-up">↑ 6% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Avg. Deal Size</div><div class="kpi-val">$2.4M</div><div class="kpi-change kpi-down">↓ 2% this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Conversion Rate</div><div class="kpi-val">14%</div><div class="kpi-change kpi-up">↑ 3% this month</div></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Monthly Sales Volume (2025)</div>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <span style="font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.6);">Recent Activity</span>
+          </div>
+          <table>
+            <thead><tr><th>Property</th><th>Action</th><th>Agent</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Palm Jumeirah Villa</td><td>New Inquiry</td><td>Sara Hassan</td><td>Today, 2:34 PM</td><td><span class="status-badge status-active">New</span></td></tr>
+              <tr><td>Downtown Penthouse</td><td>Viewing Booked</td><td>Mike Chen</td><td>Today, 11:20 AM</td><td><span class="status-badge status-pending">Pending</span></td></tr>
+              <tr><td>JBR Apartment 4B</td><td>Offer Received</td><td>Lisa Park</td><td>Yesterday</td><td><span class="status-badge status-active">Active</span></td></tr>
+              <tr><td>Emirates Hills Villa</td><td>Deal Closed</td><td>Sara Hassan</td><td>Dec 10</td><td><span class="status-badge status-sold">Sold</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Properties Admin -->
+      <div id="properties-admin" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Properties</div><div class="admin-page-sub">Manage all property listings</div></div>
+          <button class="btn btn-primary" onclick="openAddProperty()">+ Add Property</button>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <input class="admin-search" type="text" placeholder="Search properties…" oninput="filterAdminProps(this.value)">
+            <select class="filter-select" onchange="filterAdminStatus(this.value)">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <table>
+            <thead><tr><th>Property</th><th>Type</th><th>Price</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminPropsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Appointments -->
+      <div id="appointments" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Appointments</div><div class="admin-page-sub">Scheduled viewings & consultations</div></div>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Client</th><th>Property</th><th>Date & Time</th><th>Agent</th><th>Type</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>James Whitmore</td><td>Palm Villa #12</td><td>Dec 15, 10:00 AM</td><td>Sara Hassan</td><td>In-Person</td><td><span class="status-badge status-active">Confirmed</span></td></tr>
+              <tr><td>Priya Kapoor</td><td>JBR Apt 4B</td><td>Dec 16, 2:00 PM</td><td>Mike Chen</td><td>Virtual</td><td><span class="status-badge status-pending">Pending</span></td></tr>
+              <tr><td>Ahmed Al-Rashidi</td><td>Downtown PH</td><td>Dec 18, 11:00 AM</td><td>Lisa Park</td><td>In-Person</td><td><span class="status-badge status-active">Confirmed</span></td></tr>
+              <tr><td>Emma Thompson</td><td>Emirates Hills</td><td>Dec 20, 3:30 PM</td><td>Sara Hassan</td><td>In-Person</td><td><span class="status-badge status-pending">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Leads -->
+      <div id="leads" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Leads</div><div class="admin-page-sub">Client inquiries and pipeline</div></div>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Interest</th><th>Budget</th><th>Source</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Sarah K.</td><td>sarah@example.com</td><td>Penthouse</td><td>$3-5M</td><td>Chatbot</td><td><span class="status-badge status-active">Hot</span></td></tr>
+              <tr><td>Robert M.</td><td>robert@example.com</td><td>Villa</td><td>$2-3M</td><td>Website</td><td><span class="status-badge status-pending">Warm</span></td></tr>
+              <tr><td>Aisha N.</td><td>aisha@example.com</td><td>Apartment</td><td>$500K-1M</td><td>Referral</td><td><span class="status-badge status-active">Hot</span></td></tr>
+              <tr><td>Tom B.</td><td>tom@example.com</td><td>Investment</td><td>$5M+</td><td>ChatBot</td><td><span class="status-badge status-pending">Warm</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Agents -->
+      <div id="agents" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Agents</div><div class="admin-page-sub">Manage your team</div></div>
+          <button class="btn btn-primary">+ Add Agent</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Agent</div><div class="kpi-val" style="font-size:1rem;margin-top:0.5rem;color:var(--white);">Sara Hassan</div><div class="kpi-change" style="color:rgba(255,255,255,0.4);">12 deals this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Agent</div><div class="kpi-val" style="font-size:1rem;margin-top:0.5rem;color:var(--white);">Mike Chen</div><div class="kpi-change" style="color:rgba(255,255,255,0.4);">9 deals this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Agent</div><div class="kpi-val" style="font-size:1rem;margin-top:0.5rem;color:var(--white);">Lisa Park</div><div class="kpi-change" style="color:rgba(255,255,255,0.4);">7 deals this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Agent</div><div class="kpi-val" style="font-size:1rem;margin-top:0.5rem;color:var(--white);">Omar Farsi</div><div class="kpi-change" style="color:rgba(255,255,255,0.4);">5 deals this month</div></div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div id="analytics" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Analytics</div><div class="admin-page-sub">Performance insights</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+          <div class="chart-container">
+            <div class="chart-title">Inquiries by Property Type</div>
+            <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Villas</span><span>42%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:42%;background:var(--gold);border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Apartments</span><span>35%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:35%;background:#3b82f6;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Penthouses</span><span>23%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:23%;background:#10b981;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+          <div class="chart-container">
+            <div class="chart-title">Leads Source Breakdown</div>
+            <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Chatbot</span><span>38%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:38%;background:var(--gold);border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Website Form</span><span>30%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:30%;background:#8b5cf6;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.78rem;color:rgba(255,255,255,0.5);"><span>Referral</span><span>32%</span></div><div style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;"><div style="height:100%;width:32%;background:#f59e0b;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Revenue Trend — Last 6 Months</div>
+          <div class="bar-chart" id="barChart2"></div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div id="settings" class="admin-page">
+        <div class="admin-page-header">
+          <div><div class="admin-page-title">Settings</div><div class="admin-page-sub">Configure your platform</div></div>
+        </div>
+        <div style="display:grid;gap:1rem;max-width:600px;">
+          <div class="admin-table-wrap" style="padding:1.5rem;">
+            <div style="font-size:0.85rem;font-weight:500;color:var(--white);margin-bottom:1.2rem;">General Settings</div>
+            <div class="contact-form">
+              <div class="form-group"><label>Agency Name</label><input type="text" value="LuxeEstate"></div>
+              <div class="form-group"><label>Primary Email</label><input type="email" value="hello@luxeestate.ae"></div>
+              <div class="form-group"><label>Phone</label><input type="tel" value="+971 4 XXX XXXX"></div>
+              <div class="form-group"><label>Address</label><input type="text" value="DIFC, Dubai, UAE"></div>
+              <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">Save Changes</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap" style="padding:1.5rem;">
+            <div style="font-size:0.85rem;font-weight:500;color:var(--white);margin-bottom:1.2rem;">Chatbot Settings</div>
+            <div class="contact-form">
+              <div class="form-group"><label>Bot Name</label><input type="text" value="Aria"></div>
+              <div class="form-group"><label>Welcome Message</label><input type="text" value="Hello! I'm Aria, your LuxeEstate assistant."></div>
+              <div class="form-group" style="flex-direction:row;align-items:center;justify-content:space-between;">
+                <label style="margin-bottom:0;">Enable Chatbot</label>
+                <div style="width:44px;height:24px;background:var(--gold);border-radius:12px;cursor:pointer;position:relative;"><div style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--navy);"></div></div>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('Chatbot settings saved!','success')">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══ PROPERTY DETAIL MODAL ═══ -->
+<div class="modal-overlay hidden" id="propertyModal">
+  <div class="modal">
+    <div class="modal-close"><button class="modal-close-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-gallery">
+      <div class="modal-gallery-main" id="galleryMain"></div>
+      <button class="gallery-nav gallery-prev" onclick="galleryPrev()">‹</button>
+      <button class="gallery-nav gallery-next" onclick="galleryNext()">›</button>
+      <div class="gallery-counter" id="galleryCounter">1 / 4</div>
+    </div>
+    <div class="gallery-thumbnails" id="galleryThumbs"></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab(this,'overview')">Overview</button>
+      <button class="modal-tab" onclick="switchTab(this,'virtual-tour')">Virtual Tour</button>
+      <button class="modal-tab" onclick="switchTab(this,'contact-tab')">Contact Agent</button>
+    </div>
+    <div class="modal-content">
+      <!-- Overview Tab -->
+      <div id="overview">
+        <div class="modal-header">
+          <div>
+            <div class="modal-price" id="modalPrice">$4,250,000</div>
+            <div class="modal-title" id="modalTitle">Luxury Beachfront Villa</div>
+            <div class="modal-location" id="modalLocation">📍 Palm Jumeirah, Dubai</div>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab(document.querySelector('.modal-tab:last-child'),'contact-tab')">Book Viewing</button>
+        </div>
+        <div class="modal-stats" id="modalStats"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="features-grid" id="modalFeatures"></div>
+      </div>
+      <!-- Virtual Tour Tab -->
+      <div id="virtual-tour" class="hidden">
+        <p style="color:rgba(255,255,255,0.5);margin-bottom:1.5rem;font-size:0.88rem;">Explore every room with our immersive 360° virtual tour experience.</p>
+        <div class="virtual-tour">
+          <div class="tour-compass">🧭</div>
+          <p style="color:var(--gold);font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;" id="tourRoomName">Living Room</p>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.78rem;">360° Interactive View Active</p>
+        </div>
+        <div class="tour-rooms" id="tourRooms">
+          <button class="tour-room active" onclick="switchRoom(this,'Living Room')">Living Room</button>
+          <button class="tour-room" onclick="switchRoom(this,'Master Bedroom')">Master Bedroom</button>
+          <button class="tour-room" onclick="switchRoom(this,'Kitchen')">Kitchen</button>
+          <button class="tour-room" onclick="switchRoom(this,'Bathroom')">Bathroom</button>
+          <button class="tour-room" onclick="switchRoom(this,'Garden')">Garden</button>
+          <button class="tour-room" onclick="switchRoom(this,'Rooftop')">Rooftop</button>
+        </div>
+      </div>
+      <!-- Contact Tab -->
+      <div id="contact-tab" class="hidden">
+        <p style="color:rgba(255,255,255,0.5);margin-bottom:1.5rem;font-size:0.88rem;">Fill in your details and one of our agents will contact you within 2 hours.</p>
+        <form class="contact-form" onsubmit="submitViewingForm(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com" required></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="+971 50 XXX XXXX"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Preferred Date</label><input type="date"></div>
+            <div class="form-group"><label>Preferred Time</label>
+              <select><option>09:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Any specific requirements or questions?"></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem;">Book Viewing →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD/EDIT PROPERTY MODAL ═══ -->
+<div class="admin-modal-overlay hidden" id="addPropModal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <div class="admin-modal-title" id="addPropTitle">Add New Property</div>
+      <button class="modal-close-btn" onclick="closeAddProperty()">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <form class="contact-form" onsubmit="saveProperty(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Property Name</label><input type="text" id="propName" placeholder="e.g. Beachfront Villa" required></div>
+          <div class="form-group"><label>Type</label>
+            <select id="propType"><option value="villa">Villa</option><option value="apartment">Apartment</option><option value="penthouse">Penthouse</option><option value="townhouse">Townhouse</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Price ($)</label><input type="number" id="propPrice" placeholder="2500000" required></div>
+          <div class="form-group"><label>Status</label>
+            <select id="propStatus"><option value="active">Active (For Sale)</option><option value="rent">For Rent</option><option value="pending">Pending</option><option value="sold">Sold</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Location</label><input type="text" id="propLocation" placeholder="e.g. Palm Jumeirah, Dubai" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Bedrooms</label><input type="number" id="propBeds" placeholder="4" min="0"></div>
+          <div class="form-group"><label>Bathrooms</label><input type="number" id="propBaths" placeholder="3" min="0"></div>
+          <div class="form-group"><label>Area (sq ft)</label><input type="number" id="propArea" placeholder="3500" min="0"></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="propDesc" rows="3" placeholder="Property description…"></textarea></div>
+        <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:0.5rem;">
+          <button type="button" class="btn btn-outline" onclick="closeAddProperty()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHATBOT ═══ -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+  💬
+  <span class="badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-window hidden" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🏠</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Aria — LuxeEstate AI</div>
+      <div class="chat-header-status">Online · Ready to help</div>
+    </div>
+    <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-replies" id="quickReplies"></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+let properties = [
+  { id:1, name:"Beachfront Villa Opus", type:"villa", price:4250000, location:"Palm Jumeirah, Dubai", beds:5, baths:6, area:6200, status:"sale", badge:"badge-sale", badgeText:"For Sale", img:"img-grad-1", icon:"🏖️", desc:"A masterpiece of contemporary architecture, this beachfront villa offers unparalleled views of the Arabian Gulf. Featuring an infinity pool, private beach access, a home cinema, and smart home technology throughout.", features:["♾️ Infinity Pool","🎬 Home Cinema","🌊 Private Beach","🚗 4-Car Garage","🌿 Landscaped Garden","🔒 Smart Home"] },
+  { id:2, name:"Sky Penthouse 88", type:"penthouse", price:6800000, location:"Downtown Dubai, Burj Khalifa View", beds:4, baths:5, area:4800, status:"sale", badge:"badge-new", badgeText:"New", img:"img-grad-5", icon:"🌇", desc:"Perched on the 88th floor, this ultra-luxury penthouse delivers 360° views of Downtown Dubai, the Burj Khalifa, and the Dubai Fountain. The bespoke interior design by a renowned architect features hand-crafted finishes.", features:["🌃 360° Views","🛁 Jacuzzi","🍷 Wine Cellar","🏋️ Private Gym","🛎️ Concierge","🅿️ Valet Parking"] },
+  { id:3, name:"Garden Townhouse Emerald", type:"townhouse", price:1850000, location:"Jumeirah Village Circle", beds:3, baths:4, area:2800, status:"sale", badge:"badge-sale", badgeText:"For Sale", img:"img-grad-2", icon:"🌱", desc:"A stunning townhouse with a lush private garden in the heart of JVC. Modern open-plan living spaces, high ceilings, and bespoke kitchen cabinetry make this the perfect family home.", features:["🌳 Private Garden","☀️ Rooftop Terrace","🛁 En-suite Bathrooms","🍳 Italian Kitchen","🔒 Gated Community","🏊 Community Pool"] },
+  { id:4, name:"Marina Grand Apartment", type:"apartment", price:950000, location:"Dubai Marina, West Bay", beds:2, baths:2, area:1450, status:"rent", badge:"badge-rent", badgeText:"For Rent", img:"img-grad-3", icon:"⛵", desc:"A sophisticated 2-bedroom apartment with direct marina views. The open-plan living area flows onto a spacious balcony overlooking the iconic Dubai Marina skyline. Fully furnished to the highest standard.", features:["⛵ Marina Views","🏊 Pool Access","🏋️ Gym","🚗 Parking","🔒 24/7 Security","📶 Smart Ready"] },
+  { id:5, name:"Emirates Hills Mansion", type:"villa", price:12500000, location:"Emirates Hills, Dubai", beds:7, baths:8, area:12000, status:"sale", badge:"badge-sale", badgeText:"For Sale", img:"img-grad-4", icon:"🏛️", desc:"One of the most coveted addresses in the UAE, this Emirates Hills mansion sits on a 15,000 sq ft plot with a championship golf course view. An architectural masterpiece with museum-quality art spaces.", features:["⛳ Golf Views","🎨 Art Gallery","🏊 Olympic Pool","🧖 Spa Suite","🎭 Entertainment Hall","🚁 Helipad"] },
+  { id:6, name:"Bohemian Loft JBR", type:"apartment", price:680000, location:"JBR Walk, The Beach", beds:1, baths:2, area:980, status:"rent", badge:"badge-rent", badgeText:"For Rent", img:"img-grad-6", icon:"🎨", desc:"An artfully designed loft apartment on the iconic JBR Walk, steps from the beach. Industrial chic meets luxury in this unique space with polished concrete floors and floor-to-ceiling windows.", features:["🏖️ Beach Access","🎨 Designer Interior","🏊 Rooftop Pool","🚶 Walk to Mall","🎭 Entertainment Hub","🌊 Sea Views"] },
+];
+
+let editingId = null;
+let currentFilter = 'all';
+let galleryIndex = 0;
+let chatOpen = false;
+let chatHistory = [];
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderProperties(properties);
+  renderAdminTable(properties);
+  updateKPIs();
+  renderBarChart('barChart', [1.2,0.9,1.8,1.4,2.1,1.6,2.4,1.9,2.8,2.2,3.1,2.7]);
+  renderBarChart('barChart2', [1.5,1.8,2.2,1.9,2.6,2.4]);
+  initChat();
+
+  // Responsive contact grid
+  const cg = document.getElementById('contactGrid');
+  if(cg && window.innerWidth < 768) cg.style.gridTemplateColumns = '1fr';
+  window.addEventListener('resize', () => {
+    if(cg) cg.style.gridTemplateColumns = window.innerWidth < 768 ? '1fr' : '1fr 1fr';
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll animation observer
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.property-card, .testimonial-card, .stat-card, .kpi-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+  document.addEventListener('animatein', e => {});
+  // Use mutation observer for newly added cards
+  const cfg = { childList: true, subtree: true };
+  new MutationObserver(() => {
+    document.querySelectorAll('.property-card, .testimonial-card').forEach(el => {
+      if(!el.dataset.observed) {
+        el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el); el.dataset.observed = '1';
+      }
+    });
+  }).observe(document.body, cfg);
+
+  setTimeout(() => {
+    document.querySelectorAll('.property-card, .testimonial-card, .stat-card').forEach((el,i) => {
+      setTimeout(() => { el.style.opacity='1'; el.style.transform='translateY(0)'; }, i*80);
+    });
+  }, 200);
+});
+
+// ═══════════════════════════════════════════════
+// PROPERTIES
+// ═══════════════════════════════════════════════
+function renderProperties(list) {
+  const grid = document.getElementById('propertiesGrid');
+  if(!grid) return;
+  grid.innerHTML = list.length ? list.map(p => `
+    <div class="property-card" onclick="openModal(${p.id})">
+      <div class="property-img ${p.img}">
+        <div class="prop-img-icon">${p.icon}</div>
+        <span class="property-badge ${p.badge}">${p.badgeText}</span>
+        <button class="property-like" id="like-${p.id}" onclick="event.stopPropagation();toggleLike(${p.id})" aria-label="Like">♡</button>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$${p.price.toLocaleString()}<span>${p.status==='rent'?' /mo':''}</span></div>
+        <div class="property-name">${p.name}</div>
+        <div class="property-loc">📍 ${p.location}</div>
+        <div class="property-features">
+          <div class="prop-feat">🛏 ${p.beds} bd</div>
+          <div class="prop-feat">🚿 ${p.baths} ba</div>
+          <div class="prop-feat">📐 ${p.area.toLocaleString()} ft²</div>
+        </div>
+      </div>
+    </div>`).join('') : '<div style="grid-column:1/-1;text-align:center;padding:4rem;color:rgba(255,255,255,0.3);">No properties found matching your criteria.</div>';
+}
+
+function setFilter(btn, type) {
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = type;
+  applyFilters();
+}
+
+function filterProperties() {
+  applyFilters();
+}
+
+function applyFilters() {
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  const type = document.getElementById('typeFilter')?.value || '';
+  const price = document.getElementById('priceFilter')?.value || '';
+  let list = properties.filter(p => {
+    if(currentFilter !== 'all' && p.status !== currentFilter && p.type !== currentFilter) return false;
+    if(type && p.type !== type) return false;
+    if(price === 'low' && p.price >= 1000000) return false;
+    if(price === 'mid' && (p.price < 1000000 || p.price > 3000000)) return false;
+    if(price === 'high' && p.price <= 3000000) return false;
+    if(search && !p.name.toLowerCase().includes(search) && !p.location.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  renderProperties(list);
+  setTimeout(() => {
+    document.querySelectorAll('.property-card').forEach((el,i) => {
+      el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+      setTimeout(() => { el.style.opacity='1'; el.style.transform='translateY(0)'; }, i*60);
+    });
+  }, 10);
+}
+
+function sortProperties(val) {
+  let list = [...properties];
+  if(val === 'price-asc') list.sort((a,b) => a.price - b.price);
+  if(val === 'price-desc') list.sort((a,b) => b.price - a.price);
+  renderProperties(list);
+}
+
+function toggleLike(id) {
+  const btn = document.getElementById('like-'+id);
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+const galleryImages = [
+  { icon:'🏠', grad:'img-grad-1' }, { icon:'🌅', grad:'img-grad-2' },
+  { icon:'🏊', grad:'img-grad-3' }, { icon:'🌃', grad:'img-grad-4' }
+];
+
+function openModal(id) {
+  const p = properties.find(x => x.id === id);
+  if(!p) return;
+  galleryIndex = 0;
+  document.getElementById('modalPrice').textContent = '$'+p.price.toLocaleString()+(p.status==='rent'?' /mo':'');
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalLocation').textContent = '📍 '+p.location;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalStats').innerHTML = `
+    <div class="modal-stat"><div class="modal-stat-val">${p.beds}</div><div class="modal-stat-key">Bedrooms</div></div>
+    <div class="modal-stat"><div class="modal-stat-val">${p.baths}</div><div class="modal-stat-key">Bathrooms</div></div>
+    <div class="modal-stat"><div class="modal-stat-val">${p.area.toLocaleString()}</div><div class="modal-stat-key">Square Feet</div></div>
+    <div class="modal-stat"><div class="modal-stat-val">${p.type.charAt(0).toUpperCase()+p.type.slice(1)}</div><div class="modal-stat-key">Type</div></div>
+  `;
+  document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<div class="feature-item"><span>${f}</span></div>`).join('');
+
+  const imgs = [{icon:p.icon,grad:p.img},{icon:'🛁',grad:'img-grad-3'},{icon:'🌇',grad:'img-grad-4'},{icon:'🌿',grad:'img-grad-2'}];
+  updateGallery(imgs);
+  document.getElementById('galleryThumbs').innerHTML = imgs.map((im,i) => `<div class="gallery-thumb ${im.grad} ${i===0?'active':''}" onclick="goToGallery(${i})">${im.icon}</div>`).join('');
+
+  document.getElementById('propertyModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  // Reset to overview tab
+  switchTab(document.querySelector('.modal-tab'), 'overview');
+}
+
+function closeModal() {
+  document.getElementById('propertyModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function updateGallery(imgs) {
+  const main = document.getElementById('galleryMain');
+  const img = imgs[galleryIndex];
+  main.className = 'modal-gallery-main '+img.grad;
+  main.textContent = img.icon;
+  document.getElementById('galleryCounter').textContent = (galleryIndex+1)+' / '+imgs.length;
+}
+
+let _galleryImgs = [];
+function galleryNext() {
+  const thumbs = document.querySelectorAll('.gallery-thumb');
+  _galleryImgs = Array.from(thumbs).map(t => ({icon:t.textContent,grad:t.className.replace('gallery-thumb ','').replace(' active','').trim()}));
+  galleryIndex = (galleryIndex+1) % _galleryImgs.length;
+  updateGallery(_galleryImgs);
+  thumbs.forEach((t,i) => t.classList.toggle('active', i===galleryIndex));
+}
+function galleryPrev() {
+  const thumbs = document.querySelectorAll('.gallery-thumb');
+  _galleryImgs = Array.from(thumbs).map(t => ({icon:t.textContent,grad:t.className.replace('gallery-thumb ','').replace(' active','').trim()}));
+  galleryIndex = (galleryIndex-1+_galleryImgs.length) % _galleryImgs.length;
+  updateGallery(_galleryImgs);
+  thumbs.forEach((t,i) => t.classList.toggle('active', i===galleryIndex));
+}
+function goToGallery(i) {
+  const thumbs = document.querySelectorAll('.gallery-thumb');
+  _galleryImgs = Array.from(thumbs).map(t => ({icon:t.textContent,grad:t.className.replace('gallery-thumb ','').replace(' active','').trim()}));
+  galleryIndex = i;
+  updateGallery(_galleryImgs);
+  thumbs.forEach((t,j) => t.classList.toggle('active', j===i));
+}
+
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['overview','virtual-tour','contact-tab'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('hidden', id!==tabId);
+  });
+}
+
+function switchRoom(btn, name) {
+  document.querySelectorAll('.tour-room').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tourRoomName').textContent = name;
+}
+
+// ═══════════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════════
+function switchToAdmin() {
+  document.getElementById('public-site').classList.add('hidden');
+  document.getElementById('admin-panel').classList.remove('hidden');
+  document.getElementById('chatWindow').classList.add('hidden');
+  document.getElementById('chatFab').classList.add('hidden');
+  updateKPIs();
+}
+function switchToPublic() {
+  document.getElementById('admin-panel').classList.add('hidden');
+  document.getElementById('public-site').classList.remove('hidden');
+  document.getElementById('chatFab').classList.remove('hidden');
+}
+function showAdminPage(id, btn) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function updateKPIs() {
+  const el = document.getElementById('kpiProps');
+  if(el) el.textContent = properties.length;
+}
+function renderAdminTable(list) {
+  const tbody = document.getElementById('adminPropsTable');
+  if(!tbody) return;
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td><strong style="color:var(--white)">${p.name}</strong></td>
+      <td style="text-transform:capitalize">${p.type}</td>
+      <td>$${p.price.toLocaleString()}</td>
+      <td>${p.location}</td>
+      <td><span class="status-badge ${p.status==='sold'?'status-sold':p.status==='pending'?'status-pending':'status-active'}">${p.status==='sale'?'Active':p.status==='rent'?'For Rent':p.status.charAt(0).toUpperCase()+p.status.slice(1)}</span></td>
+      <td style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <button class="action-btn btn-edit" onclick="editProperty(${p.id})">Edit</button>
+        <button class="action-btn btn-delete" onclick="deleteProperty(${p.id})">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+
+function filterAdminProps(val) {
+  const v = val.toLowerCase();
+  const filtered = properties.filter(p => p.name.toLowerCase().includes(v) || p.location.toLowerCase().includes(v));
+  renderAdminTable(filtered);
+}
+function filterAdminStatus(val) {
+  const filtered = val ? properties.filter(p => p.status === val || (val==='active' && p.status==='sale')) : properties;
+  renderAdminTable(filtered);
+}
+
+function openAddProperty() {
+  editingId = null;
+  document.getElementById('addPropTitle').textContent = 'Add New Property';
+  document.getElementById('propName').value = '';
+  document.getElementById('propPrice').value = '';
+  document.getElementById('propLocation').value = '';
+  document.getElementById('propBeds').value = '';
+  document.getElementById('propBaths').value = '';
+  document.getElementById('propArea').value = '';
+  document.getElementById('propDesc').value = '';
+  document.getElementById('addPropModal').classList.remove('hidden');
+}
+function editProperty(id) {
+  const p = properties.find(x => x.id===id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('addPropTitle').textContent = 'Edit Property';
+  document.getElementById('propName').value = p.name;
+  document.getElementById('propType').value = p.type;
+  document.getElementById('propPrice').value = p.price;
+  document.getElementById('propStatus').value = p.status;
+  document.getElementById('propLocation').value = p.location;
+  document.getElementById('propBeds').value = p.beds;
+  document.getElementById('propBaths').value = p.baths;
+  document.getElementById('propArea').value = p.area;
+  document.getElementById('propDesc').value = p.desc || '';
+  document.getElementById('addPropModal').classList.remove('hidden');
+}
+function closeAddProperty() {
+  document.getElementById('addPropModal').classList.add('hidden');
+}
+function saveProperty(e) {
+  e.preventDefault();
+  const type = document.getElementById('propType').value;
+  const status = document.getElementById('propStatus').value;
+  const p = {
+    id: editingId || Date.now(),
+    name: document.getElementById('propName').value,
+    type, price: parseInt(document.getElementById('propPrice').value),
+    location: document.getElementById('propLocation').value,
+    beds: parseInt(document.getElementById('propBeds').value)||0,
+    baths: parseInt(document.getElementById('propBaths').value)||0,
+    area: parseInt(document.getElementById('propArea').value)||0,
+    status, desc: document.getElementById('propDesc').value,
+    badge: status==='sold'?'badge-sold':status==='rent'?'badge-rent':'badge-sale',
+    badgeText: status==='sold'?'Sold':status==='rent'?'For Rent':status==='pending'?'Pending':'For Sale',
+    img: ['img-grad-1','img-grad-2','img-grad-3','img-grad-4','img-grad-5','img-grad-6'][Math.floor(Math.random()*6)],
+    icon: type==='villa'?'🏡':type==='penthouse'?'🌇':type==='apartment'?'🏢':'🏘️',
+    features: []
+  };
+  if(editingId) { properties = properties.map(x => x.id===editingId ? p : x); }
+  else { properties.push(p); }
+  renderAdminTable(properties);
+  renderProperties(properties);
+  updateKPIs();
+  closeAddProperty();
+  showToast(editingId ? 'Property updated!' : 'Property added!', 'success');
+}
+function deleteProperty(id) {
+  if(!confirm('Delete this property?')) return;
+  properties = properties.filter(p => p.id !== id);
+  renderAdminTable(properties);
+  renderProperties(properties);
+  updateKPIs();
+  showToast('Property deleted.', 'error');
+}
+
+// ═══════════════════════════════════════════════
+// CHART
+// ═══════════════════════════════════════════════
+function renderBarChart(id, data) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const max = Math.max(...data);
+  el.innerHTML = data.map((v,i) => `
+    <div class="bar-col">
+      <div class="bar" style="height:${Math.round((v/max)*110)+10}px" title="$${v}M"></div>
+      <span class="bar-label">${months[i]||i+1}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// FORMS
+// ═══════════════════════════════════════════════
+function submitContactForm(e) {
+  e.preventDefault(); showToast('Message sent! We\'ll be in touch soon.','success');
+  e.target.reset();
+}
+function submitViewingForm(e) {
+  e.preventDefault(); showToast('Viewing booked! Confirmation sent to your email.','success');
+  closeModal();
+}
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg, type='') {
+  const t = document.createElement('div');
+  t.className = 'toast '+(type||'');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+}
+
+// Close modal on overlay click
+document.getElementById('propertyModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+document.getElementById('addPropModal').addEventListener('click', function(e) {
+  if(e.target === this) closeAddProperty();
+});
+
+// ═══════════════════════════════════════════════
+// CHATBOT (AI-powered via Anthropic API)
+// ═══════════════════════════════════════════════
+function initChat() {
+  addBotMessage("Hello! 👋 I'm **Aria**, your LuxeEstate AI assistant. I'm here to help you find your dream property in Dubai. How can I assist you today?");
+  showQuickReplies(['🏠 Browse Properties','📅 Book a Viewing','💰 Investment Advice','📞 Talk to an Agent']);
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const w = document.getElementById('chatWindow');
+  const b = document.getElementById('chatBadge');
+  w.classList.toggle('hidden', !chatOpen);
+  if(chatOpen && b) b.style.display = 'none';
+}
+
+function addBotMessage(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.innerHTML = `<div class="chat-avatar" style="width:28px;height:28px;font-size:0.8rem;flex-shrink:0;">🏠</div><div class="chat-bubble">${text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg user';
+  div.innerHTML = `<div class="chat-bubble">${text}</div>`;
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot'; div.id = 'typingIndicator';
+  div.innerHTML = `<div class="chat-avatar" style="width:28px;height:28px;font-size:0.8rem;flex-shrink:0;">🏠</div><div class="chat-bubble"><div class="chat-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if(t) t.remove();
+}
+
+function showQuickReplies(replies) {
+  const qr = document.getElementById('quickReplies');
+  qr.innerHTML = replies.map(r => `<button class="quick-reply" onclick="handleQuickReply('${r}')">${r}</button>`).join('');
+}
+
+function handleQuickReply(text) {
+  document.getElementById('quickReplies').innerHTML = '';
+  sendMessage(text);
+}
+
+async function sendMessage(override) {
+  const input = document.getElementById('chatInput');
+  const text = override || input.value.trim();
+  if(!text) return;
+  input.value = '';
+  addUserMessage(text);
+  showTyping();
+
+  chatHistory.push({ role: 'user', content: text });
+
+  const systemPrompt = `You are Aria, a friendly and knowledgeable AI assistant for LuxeEstate, a luxury real estate agency in Dubai. 
+
+You help clients:
+1. Browse and find suitable properties from our listings
+2. Book property viewings and appointments
+3. Provide investment advice about Dubai real estate
+4. Connect clients with agents
+5. Answer questions about neighborhoods, property types, prices
+
+Available properties: ${JSON.stringify(properties.map(p=>({name:p.name,type:p.type,price:'$'+p.price.toLocaleString(),location:p.location,beds:p.beds,area:p.area+'sqft',status:p.status})))}
+
+Keep responses concise (2-4 sentences max), warm, and professional. Use relevant emojis sparingly. When collecting booking info, ask for: name, email, preferred date/time, property of interest.
+
+If asked to book a viewing, collect details naturally in conversation. End booking conversations with a confirmation summary.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    hideTyping();
+    const reply = data.content?.[0]?.text || "I'm having a moment — please try again!";
+    chatHistory.push({ role: 'assistant', content: reply });
+    addBotMessage(reply);
+
+    // Context-aware quick replies
+    const lower = text.toLowerCase();
+    if(lower.includes('book') || lower.includes('view') || lower.includes('schedule')) {
+      showQuickReplies(['📅 Morning slot','📅 Afternoon slot','📞 Call instead']);
+    } else if(lower.includes('price') || lower.includes('cost') || lower.includes('invest')) {
+      showQuickReplies(['🏠 Under $1M','💎 $1M-$3M','👑 $3M+','📊 ROI Analysis']);
+    } else if(lower.includes('villa') || lower.includes('apartment') || lower.includes('penthouse')) {
+      showQuickReplies(['📸 View Gallery','📅 Book Viewing','💬 More Info']);
+    } else {
+      showQuickReplies(['🏠 Browse Properties','📅 Book Viewing','💰 Investment Tips']);
+    }
+  } catch(err) {
+    hideTyping();
+    addBotMessage("I'm having a small technical hiccup! Please try again, or call us at **+971 4 XXX XXXX**. 📞");
+    showQuickReplies(['🔄 Try Again','📞 Call Instead']);
+  }
+}
+</script>
+</body>
+</html>
